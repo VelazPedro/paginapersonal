@@ -79,9 +79,11 @@ describe('validación de placeholders', () => {
     expect(isFilled('p.velaz82@gmail.com')).toBe(true);
   });
   it('el teléfono no se muestra con showPhone: false', () => {
-    expect(phoneLink({ ...contact, showPhone: false })).toBeNull();
-    expect(phoneLink({ ...contact, showPhone: true })).toBe('https://wa.me/5491166641177');
-    expect(phoneLink({ ...contact, showPhone: true, phone: '' })).toBeNull();
+    // número de ejemplo: el real no se guarda en el código (ver src/data/contact.ts)
+    const withPhone = { ...contact, phone: '+54 9 11 0000-0000', phoneWaLink: 'https://wa.me/5491100000000' };
+    expect(phoneLink({ ...withPhone, showPhone: false })).toBeNull();
+    expect(phoneLink({ ...withPhone, showPhone: true })).toBe('https://wa.me/5491100000000');
+    expect(phoneLink({ ...withPhone, showPhone: true, phone: '' })).toBeNull();
   });
 });
 
