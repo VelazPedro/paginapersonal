@@ -1,0 +1,517 @@
+/* ---------- Kit pixel: ventanas, botones, chips, etiquetas, modal ---------- */
+
+.px {
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+
+.icon.sm {
+  width: 32px;
+  height: 32px;
+}
+
+/* borde pixel con esquinas recortadas + sombra dura 4px */
+.pxbox {
+  --bc: var(--line);
+  background: var(--bg-2);
+  box-shadow:
+    0 -4px 0 0 var(--bc),
+    0 4px 0 0 var(--bc),
+    -4px 0 0 0 var(--bc),
+    4px 0 0 0 var(--bc),
+    8px 8px 0 0 var(--shadow);
+}
+
+.window {
+  --bc: var(--line);
+  background: var(--bg-2);
+  margin: 4px 12px 12px 4px;
+  box-shadow:
+    0 -4px 0 0 var(--bc),
+    0 4px 0 0 var(--bc),
+    -4px 0 0 0 var(--bc),
+    4px 0 0 0 var(--bc),
+    8px 8px 0 0 var(--shadow);
+}
+
+.window-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 12px;
+  background: var(--bc);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  min-height: 32px;
+}
+
+.window-bar .title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.window-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.window-dots span {
+  width: 12px;
+  height: 12px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 4px var(--bg-3);
+}
+
+.window-dots span:nth-child(1) {
+  background: var(--yellow);
+}
+.window-dots span:nth-child(2) {
+  background: var(--green);
+}
+.window-dots span:nth-child(3) {
+  background: var(--magenta);
+}
+
+.window-body {
+  padding: 20px;
+}
+
+.window.is-cyan {
+  --bc: #176b78;
+}
+.window.is-magenta {
+  --bc: #8e2c63;
+}
+.window.is-green {
+  --bc: #1d7a48;
+}
+.window.is-orange {
+  --bc: #8a4416;
+}
+
+/* ---------- botones ---------- */
+
+.btn {
+  --btn-bg: var(--yellow);
+  --btn-fg: var(--bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 0 var(--shadow);
+  transition: transform 60ms steps(1), box-shadow 60ms steps(1);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+  color: var(--btn-fg);
+}
+
+.btn:active,
+.btn.is-pressed {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.btn[disabled],
+.btn[aria-disabled='true'] {
+  --btn-bg: var(--bg-3);
+  --btn-fg: var(--ink-dim);
+  cursor: not-allowed;
+  filter: none;
+}
+
+.btn.btn-cyan {
+  --btn-bg: var(--cyan);
+}
+.btn.btn-green {
+  --btn-bg: var(--green);
+}
+.btn.btn-magenta {
+  --btn-bg: var(--magenta);
+}
+.btn.btn-ghost {
+  --btn-bg: var(--bg-3);
+  --btn-fg: var(--ink);
+}
+.btn.btn-ghost:hover {
+  color: var(--ink);
+}
+.btn.btn-sm {
+  min-height: 36px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+
+.btn .icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* ---------- etiquetas y chips ---------- */
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  line-height: 20px;
+  padding: 0 8px;
+  background: var(--bg-3);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.tag.t-yellow {
+  background: var(--yellow);
+  color: var(--bg);
+}
+.tag.t-cyan {
+  background: var(--cyan);
+  color: var(--bg);
+}
+.tag.t-magenta {
+  background: var(--magenta);
+  color: var(--bg);
+}
+.tag.t-green {
+  background: var(--green);
+  color: var(--bg);
+}
+.tag.t-orange {
+  background: var(--orange);
+  color: var(--bg);
+}
+.tag.t-red {
+  background: var(--red);
+  color: var(--bg);
+}
+.tag.t-grey {
+  background: var(--ink-dim);
+  color: var(--bg);
+}
+
+.stack-chip {
+  display: inline-block;
+  font-size: 12px;
+  line-height: 20px;
+  padding: 0 6px;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: inset 0 -4px 0 0 var(--chip-c, var(--cyan));
+  padding-bottom: 2px;
+}
+
+/* chips de categoría = radios reales */
+.chip-group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+.chip-group legend {
+  padding: 0;
+}
+
+.chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.chip input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+}
+
+.chip-face {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  background: var(--bg-3);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  line-height: 1.15;
+  box-shadow: 4px 4px 0 0 var(--shadow);
+  transition: transform 60ms steps(1);
+}
+
+.chip-face .icon {
+  width: 32px;
+  height: 32px;
+}
+
+.chip:hover .chip-face {
+  background: #3a2f7a;
+}
+
+.chip input:checked + .chip-face {
+  background: var(--cyan);
+  color: var(--bg);
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.chip input:focus-visible + .chip-face {
+  outline: 4px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+/* ---------- modal ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(7, 5, 26, 0.82);
+  animation: fade-in 120ms steps(3);
+}
+
+.modal {
+  width: min(720px, 100%);
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.modal .window-body {
+  overflow-y: auto;
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 28px;
+  border: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.icon-btn:hover {
+  background: var(--red);
+  color: var(--bg);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---------- avatar ---------- */
+
+.avatar {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex: none;
+}
+
+.avatar .avatar-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  visibility: hidden;
+}
+
+.avatar .avatar-idle {
+  visibility: visible;
+  animation: av-idle 4s steps(1) infinite;
+}
+
+.avatar .avatar-blink {
+  animation: av-blink 4s steps(1) infinite;
+}
+
+@keyframes av-idle {
+  0%,
+  92% {
+    visibility: visible;
+  }
+  93%,
+  100% {
+    visibility: hidden;
+  }
+}
+
+@keyframes av-blink {
+  0%,
+  92% {
+    visibility: hidden;
+  }
+  93%,
+  100% {
+    visibility: visible;
+  }
+}
+
+.avatar.is-typing .avatar-idle,
+.avatar.is-typing .avatar-blink,
+.avatar.is-mate .avatar-idle,
+.avatar.is-mate .avatar-blink {
+  animation: none;
+  visibility: hidden;
+}
+
+.avatar.is-typing .avatar-typing {
+  visibility: visible;
+  animation: av-type 300ms steps(1) infinite;
+}
+
+@keyframes av-type {
+  50% {
+    transform: translateY(1px);
+  }
+}
+
+.avatar.is-mate .avatar-mate {
+  visibility: visible;
+}
+
+.avatar-sweat {
+  position: absolute;
+  top: 10%;
+  left: 78%;
+  width: 15%;
+  display: none;
+}
+
+.avatar-sweat img {
+  width: 100%;
+  height: auto;
+}
+
+.avatar.is-sweating .avatar-sweat {
+  display: block;
+  animation: sweat 700ms steps(3) infinite;
+}
+
+@keyframes sweat {
+  to {
+    transform: translateY(8px);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar .avatar-idle {
+    animation: none;
+  }
+  .avatar .avatar-blink {
+    animation: none;
+  }
+}
+
+/* ---------- globito ---------- */
+
+.bubble {
+  position: absolute;
+  z-index: 5;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-pixel);
+  font-size: 14px;
+  padding: 4px 10px;
+  white-space: nowrap;
+  box-shadow: 4px 4px 0 0 var(--shadow);
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  bottom: -8px;
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+}
+
+/* triángulo pixel (reemplaza ▶, que en algunos sistemas se dibuja como emoji) */
+.tri {
+  display: inline-block;
+  width: 9px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 33.4% 0, 33.4% 16.7%, 66.7% 16.7%, 66.7% 33.4%, 100% 33.4%, 100% 66.7%, 66.7% 66.7%, 66.7% 83.4%, 33.4% 83.4%, 33.4% 100%, 0 100%);
+  vertical-align: middle;
+}
+
+.tri + .tri {
+  margin-left: -4px;
+}
+
+/* cruz pixel para cerrar */
+.px-x {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  clip-path: polygon(0 0, 25% 0, 50% 25%, 75% 0, 100% 0, 100% 25%, 75% 50%, 100% 75%, 100% 100%, 75% 100%, 50% 75%, 25% 100%, 0 100%, 0 75%, 25% 50%, 0 25%);
+}
+
+.burger {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 20px;
+  margin: 0 auto;
+}
+
+.burger span {
+  height: 4px;
+  background: var(--ink);
+}
+
+.tool-btn .icon {
+  width: 32px;
+  height: 32px;
+  margin: 0 auto;
+}

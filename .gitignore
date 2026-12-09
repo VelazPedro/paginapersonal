@@ -1,0 +1,7 @@
+node_modules
+dist
+*.log
+dist-html
+PedroDesk.html
+Claude outputs/
+public/cv*.pdf

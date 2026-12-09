@@ -1,0 +1,278 @@
+html.splash-open,
+html.splash-open body {
+  overflow: hidden;
+}
+
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(47, 37, 102, 0.9) 1px, transparent 1.2px);
+  background-size: 8px 8px;
+}
+
+.splash-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 576px) minmax(280px, 400px);
+  gap: 36px;
+  align-items: center;
+  width: 100%;
+  max-width: 1040px;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 192 / 108;
+  box-shadow:
+    0 0 0 4px var(--line),
+    0 0 0 8px var(--shadow),
+    12px 12px 0 8px var(--shadow);
+  background: var(--shadow);
+  animation: scene-in 600ms steps(6) both;
+}
+
+.scene-layer,
+.scene .scene-agent {
+  position: absolute;
+}
+
+.scene-layer {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.scene-agent {
+  left: calc(42 / 192 * 100%);
+  top: calc(32 / 108 * 100%);
+  width: 25%;
+  height: calc(48 / 108 * 100%);
+}
+
+.scene-agent .avatar {
+  width: 100%;
+  height: 100%;
+}
+
+.scene-lights .tw {
+  animation: twinkle 2.4s steps(1) infinite;
+}
+
+.scene-lights .tw2 {
+  animation: twinkle 3.2s steps(1) infinite;
+}
+
+.scene-lights .led {
+  animation: blink 0.9s steps(1) infinite;
+}
+
+.scene-lights .led-1 {
+  animation-duration: 0.6s;
+}
+
+.scene-lights .led-2 {
+  animation-duration: 1.3s;
+}
+
+.scene-lights .beacon {
+  animation: blink 1.6s steps(1) infinite;
+}
+
+.scene-lights .cursor {
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes twinkle {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  61%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes scene-in {
+  from {
+    clip-path: inset(50% 0 50% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.splash-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.splash-title {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 52px;
+  line-height: 1;
+  letter-spacing: 2px;
+  text-shadow: 4px 4px 0 var(--shadow);
+}
+
+.splash-title span {
+  color: var(--magenta);
+}
+
+.splash-sub {
+  font-family: var(--font-pixel);
+  color: var(--cyan);
+  font-size: 17px;
+  line-height: 1.35;
+}
+
+.boot {
+  width: 100%;
+  background: var(--shadow);
+  padding: 10px 12px 12px;
+  box-shadow: 0 0 0 4px var(--bg-3);
+}
+
+.boot-log {
+  min-height: calc(6 * 1.55em);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+  white-space: pre;
+  overflow: hidden;
+}
+
+.boot-log .is-ok {
+  color: var(--green);
+}
+
+.boot-bar {
+  height: 8px;
+  margin-top: 8px;
+  background: var(--bg-2);
+}
+
+.boot-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: repeating-linear-gradient(90deg, var(--green) 0 8px, transparent 8px 12px);
+  transition: width 120ms steps(3);
+}
+
+.btn-enter {
+  font-size: 24px;
+  min-height: 60px;
+  padding: 8px 32px;
+  margin-top: 6px;
+}
+
+.splash.is-ready .btn-enter {
+  animation: enter-pulse 1.2s steps(2) infinite;
+}
+
+@keyframes enter-pulse {
+  50% {
+    background: var(--green);
+  }
+}
+
+.splash-hint {
+  font-size: 12px;
+  color: var(--ink-dim);
+}
+
+kbd {
+  font-family: var(--font-pixel);
+  background: var(--bg-3);
+  color: var(--ink);
+  padding: 0 6px;
+  box-shadow: 0 2px 0 0 var(--shadow);
+}
+
+/* salida: se cierra en bloques */
+.splash.is-leaving {
+  animation: splash-out 520ms steps(8) forwards;
+}
+
+@keyframes splash-out {
+  0% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(50% 0 50% 0);
+  }
+}
+
+@media (max-width: 900px) {
+  .splash {
+    place-items: start center;
+    padding: 20px 16px;
+  }
+  .splash-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    max-width: 576px;
+  }
+  .splash-title {
+    font-size: 40px;
+  }
+  .splash-sub {
+    font-size: 15px;
+  }
+  .boot-log {
+    font-size: 11px;
+  }
+  .btn-enter {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .splash-title {
+    font-size: 34px;
+  }
+  .boot-log {
+    font-size: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene,
+  .scene-lights *,
+  .splash.is-ready .btn-enter {
+    animation: none !important;
+  }
+}
+
+.splash-lang {
+  align-self: flex-end;
+  border: 0;
+  padding: 6px 12px;
+  background: var(--bg-3);
+  color: var(--ink);
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 0 var(--shadow);
+}
+
+.splash-lang:hover {
+  background: var(--cyan);
+  color: var(--bg);
+}
+
+.splash-lang:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}

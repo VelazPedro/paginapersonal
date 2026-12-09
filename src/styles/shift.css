@@ -1,0 +1,218 @@
+.shift-profile {
+  max-width: 880px;
+  margin-bottom: 40px;
+}
+
+.shift-name {
+  font-family: var(--font-pixel);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.shift-headline {
+  font-family: var(--font-pixel);
+  color: var(--cyan);
+  margin-bottom: 12px;
+  line-height: 1.35;
+}
+
+.shift-loc {
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.shift-cv {
+  margin-top: 16px;
+}
+
+.shift-list {
+  list-style: none;
+  margin: 0 0 40px;
+  padding: 0 0 0 32px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.shift-list::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  background: repeating-linear-gradient(to bottom, var(--line) 0 8px, transparent 8px 12px);
+}
+
+.shift {
+  position: relative;
+}
+
+.shift-node {
+  position: absolute;
+  left: -32px;
+  top: 16px;
+  width: 20px;
+  height: 20px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 4px var(--ink-dim);
+}
+
+.shift.is-current .shift-node {
+  background: var(--green);
+  box-shadow: inset 0 0 0 4px var(--shadow);
+  animation: blink 1.2s steps(1) infinite;
+}
+
+.shift-card {
+  padding: 16px 20px;
+  max-width: 880px;
+  margin-right: 12px;
+}
+
+.shift.is-current .shift-card {
+  --bc: #1d7a48;
+}
+
+.shift-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.shift-period {
+  font-family: var(--font-pixel);
+  color: var(--yellow);
+}
+
+.shift-role {
+  font-size: 20px;
+}
+
+.shift-company {
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.shift-tasks,
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shift-tasks li,
+.plain-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 14px;
+}
+
+.shift-tasks li::before,
+.plain-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  background: var(--cyan);
+}
+
+.shift-extra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.block-title {
+  font-size: 18px;
+  color: var(--yellow);
+  margin-bottom: 12px;
+}
+
+/* inventario */
+.inv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 24px;
+}
+
+.inv-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.inv-slots {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  background: var(--shadow);
+}
+
+.inv-slot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 8px;
+  background: var(--bg-2);
+  font-size: 13px;
+  line-height: 1.3;
+  box-shadow:
+    inset 4px 4px 0 0 var(--bg-3),
+    inset -4px -4px 0 0 var(--bg);
+}
+
+.inv-slot:hover {
+  box-shadow:
+    inset 0 0 0 4px var(--slot-c),
+    inset 4px 4px 0 4px var(--bg-3);
+}
+
+.inv-slot-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--bg);
+}
+
+.inv-slot-icon .icon {
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 720px) {
+  .shift-extra {
+    grid-template-columns: 1fr;
+  }
+  .shift-list {
+    padding-left: 28px;
+  }
+  .shift-node {
+    left: -28px;
+  }
+  .shift-card {
+    padding: 14px;
+  }
+  .inv-grid {
+    grid-template-columns: 1fr;
+  }
+  .inv-slots {
+    grid-template-columns: 1fr 1fr;
+  }
+}

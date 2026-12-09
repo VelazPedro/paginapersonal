@@ -1,0 +1,29 @@
+:root {
+  --bg: #140f2d;
+  --bg-2: #221a4a;
+  --bg-3: #2f2566;
+  --ink: #f4f1e8;
+  --ink-dim: #b9b3d6;
+  --cyan: #2ce8f5;
+  --magenta: #ff4fa3;
+  --yellow: #ffd23f;
+  --green: #3dff8a;
+  --orange: #ff7a2f;
+  --red: #ff4757;
+  --shadow: #07051a;
+  --grey: #8c86b5;
+
+  /* estados del ticket */
+  --st-open: var(--yellow);
+  --st-assigned: var(--cyan);
+  --st-progress: var(--magenta);
+  --st-resolved: var(--green);
+  --st-critical: var(--red);
+
+  --u: 4px;
+  --line: #5b5480;
+  --font-pixel: 'Pixelify Sans', 'Courier New', monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+  --topbar-h: 56px;
+  --maxw: 1200px;
+}

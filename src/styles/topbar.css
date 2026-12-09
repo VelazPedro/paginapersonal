@@ -1,0 +1,231 @@
+.topbar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  background: var(--bg);
+  box-shadow:
+    0 4px 0 0 var(--line),
+    0 8px 0 0 var(--shadow);
+  transition: background 120ms steps(2);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--topbar-h);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+}
+
+.logo {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--magenta);
+}
+
+.led {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  padding: 4px 6px;
+  cursor: pointer;
+  font-family: var(--font-pixel);
+  font-size: 13px;
+  color: var(--green);
+}
+
+.led-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--green);
+  box-shadow: 0 0 0 2px var(--shadow);
+  animation: blink 1.2s steps(1) infinite;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.nav-link {
+  font-family: var(--font-pixel);
+  font-size: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  padding: 6px 10px;
+}
+
+.nav-link:hover {
+  background: var(--bg-3);
+  color: var(--yellow);
+}
+
+.nav-contact {
+  background: var(--magenta);
+  color: var(--bg);
+  box-shadow: 4px 4px 0 0 var(--shadow);
+  margin-left: 4px;
+}
+
+.nav-contact:hover {
+  background: var(--yellow);
+  color: var(--bg);
+}
+
+.nav-cv {
+  color: var(--yellow);
+}
+
+.topbar-tools {
+  display: flex;
+  gap: 8px;
+}
+
+.tool-btn {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  background: var(--bg-3);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 18px;
+  box-shadow: 4px 4px 0 0 var(--shadow);
+}
+
+.tool-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.menu-btn {
+  display: none;
+  font-family: var(--font-pixel);
+  font-size: 24px;
+}
+
+.mobile-menu {
+  position: absolute;
+  right: 16px;
+  top: calc(100% + 12px);
+  display: flex;
+  flex-direction: column;
+  min-width: 180px;
+  padding: 8px;
+  background: var(--bg-2);
+  box-shadow:
+    0 0 0 4px var(--line),
+    8px 8px 0 4px var(--shadow);
+}
+
+.mobile-menu[hidden] {
+  display: none;
+}
+
+/* modo incidente crítico (Konami) */
+.topbar.is-incident {
+  background: #5c0f1c;
+  box-shadow:
+    0 4px 0 0 var(--red),
+    0 8px 0 0 var(--shadow);
+}
+
+.topbar.is-incident .led {
+  color: #ffd9dd;
+}
+
+.topbar.is-incident .led-dot {
+  background: var(--red);
+  animation-duration: 0.3s;
+}
+
+@media (max-width: 900px) {
+  .nav-extra {
+    display: none;
+  }
+  .menu-btn {
+    display: block;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --topbar-h: 96px;
+  }
+  .topbar-inner {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    row-gap: 8px;
+    column-gap: 8px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .logo {
+    font-size: 19px;
+  }
+  .led {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .topbar-tools {
+    margin-left: auto;
+  }
+  .tool-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    justify-content: space-between;
+  }
+  .nav-link {
+    font-size: 15px;
+    padding: 4px 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .led-text {
+    font-size: 10px;
+  }
+  .nav-link {
+    padding: 4px 6px;
+  }
+}
+
+.lang-btn {
+  width: auto;
+  min-width: 40px;
+  padding: 0 8px;
+  font-family: var(--font-pixel);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+@media (max-width: 420px) {
+  .led-text {
+    display: none;
+  }
+}
