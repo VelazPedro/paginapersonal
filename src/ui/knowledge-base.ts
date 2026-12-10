@@ -67,7 +67,6 @@ export function renderKnowledgeBase(root: HTMLElement): void {
         ${icon('folder', 'yellow')}
         <h2 id="kb-title">${t('kbTitle')}</h2>
       </div>
-      <p class="section-intro">${t('kbIntro', { n: projects.length })}</p>
       ${
         grafo
           ? `<p class="kb-grafo"><a href="${grafo}" target="_blank" rel="noopener">${t('kbGraph')}</a></p>`

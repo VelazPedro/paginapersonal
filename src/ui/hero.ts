@@ -42,7 +42,7 @@ export function renderHero(root: HTMLElement): void {
                   <p class="hero-role">${t('heroRole')}</p>
                 </div>
               </div>
-              <p class="hero-greet">${t('heroGreet')}</p>
+              <p class="hero-intro">${t('heroGreet')}</p>
               <p class="hero-meta">${t('heroMeta')}</p>
             </div>
 

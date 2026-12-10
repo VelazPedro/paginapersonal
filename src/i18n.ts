@@ -54,7 +54,7 @@ const es = {
   avatarAria: 'Avatar pixel del agente Pedro',
   heroRole: 'Técnico de Soporte IT bilingüe · Estudiante de Ingeniería en Informática',
   heroGreet:
-    'Hola, soy Pedro. Hago soporte onsite para NYU: servidores, redes y tickets en inglés. Aparte programo mis propias herramientas, como un diagnóstico de Windows con 91 post-its o un bot de WhatsApp.',
+    'Hola, soy Pedro. Hago soporte onsite para NYU: servidores, redes y tickets en inglés. Aparte programo mis propias herramientas, como un indexador de Excels o portafolios vía grafos.',
   heroMeta: 'Soporte IT onsite para NYU · Ing. en Informática (UNLaM) · Inglés/Español · Buenos Aires, Argentina',
   factNow: 'Hoy',
   factBefore: 'Antes',
@@ -109,8 +109,6 @@ const es = {
   escMsgNeed: 'Necesito algo parecido:',
   // base de conocimiento
   kbTitle: 'BASE DE CONOCIMIENTO',
-  kbIntro:
-    'Los {n} repositorios públicos de mi GitHub, archivados como artículos de soporte. Filtrá por tipo de problema o abrí uno para ver cómo está hecho.',
   kbGraph: '¿Querés explorarlo todo? Abrí el grafo',
   kbFilter: 'Filtrar por categoría',
   kbAll: 'Todos',
@@ -210,7 +208,7 @@ const en: Record<Key, string> = {
   avatarAria: 'Pixel avatar of agent Pedro',
   heroRole: 'Bilingual IT Support Technician · Computer Engineering student',
   heroGreet:
-    "Hi, I'm Pedro. I do onsite support for NYU: servers, networks and tickets in English. On the side I build my own tools, like a Windows diagnostics dashboard with 91 sticky notes or a WhatsApp bot.",
+    "Hi, I'm Pedro. I do onsite support for NYU: servers, networks and tickets in English. On the side I build my own tools, like an Excel indexer or graph-based portfolios.",
   heroMeta: 'Onsite IT support for NYU · Computer Engineering (UNLaM) · English/Spanish · Buenos Aires, Argentina',
   factNow: 'Now',
   factBefore: 'Before',
@@ -263,8 +261,6 @@ const en: Record<Key, string> = {
   escMsgIntro: 'Hi Pedro, I opened ticket #{num} ({cat}) on your portfolio.',
   escMsgNeed: 'I need something similar:',
   kbTitle: 'KNOWLEDGE BASE',
-  kbIntro:
-    "The {n} public repositories on my GitHub, filed as support articles. Filter by type of problem or open one to see how it's built.",
   kbGraph: 'Want to explore everything? Open the graph',
   kbFilter: 'Filter by category',
   kbAll: 'All',

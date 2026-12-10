@@ -232,4 +232,24 @@ export const projects: Project[] = [
     highlights: [],
     featured: false,
   },
+  {
+    id: 'KB-012',
+    name: 'PEDRO//DESK',
+    repo: 'https://github.com/VelazPedro/paginapersonal',
+    demo: 'https://velazpedro.github.io/paginapersonal/',
+    stack: ['TypeScript', 'Vite', 'Vitest', 'GitHub Actions'],
+    categories: ['web'],
+    keywords: ['portafolio', 'pixel', 'tickets', 'mesa de ayuda', 'interactivo', 'web'],
+    pitch: 'Este mismo portafolio: una mesa de ayuda interactiva en pixel art.',
+    description:
+      'Portafolio interactivo con forma de mesa de ayuda retro. Se pide un ticket por categoría y el agente lo resuelve mostrando proyectos, herramientas y experiencia reales.',
+    highlights: [
+      'Sprites pixel art generados por código, con contorno y sombreado automáticos.',
+      'Bilingüe (inglés y español), con cambio de idioma al instante.',
+      'Sin backend ni pedidos externos, con Content Security Policy.',
+      'Se compila también como un único HTML que se abre sin servidor.',
+      'Tests y publicación automática en GitHub Pages con GitHub Actions.',
+    ],
+    featured: true,
+  },
 ];

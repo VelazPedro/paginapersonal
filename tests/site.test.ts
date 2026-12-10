@@ -5,13 +5,13 @@ import { inventory, jobs } from '../src/data/experience';
 import { buildGmail, buildMailto, buildOutlook } from '../src/ui/escalate';
 
 describe('proyectos', () => {
-  it('hay 11 proyectos, sin nellcstudio', () => {
-    expect(projects).toHaveLength(11);
+  it('hay 12 proyectos, sin nellcstudio', () => {
+    expect(projects).toHaveLength(12);
     expect(JSON.stringify(projects).toLowerCase()).not.toContain('nellc');
   });
-  it('solo KB-001, KB-008 y KB-009 tienen demo o descarga', () => {
+  it('solo KB-001, KB-008, KB-009 y KB-012 tienen demo o descarga', () => {
     const withExtra = projects.filter((p) => p.demo || p.download).map((p) => p.id);
-    expect(withExtra).toEqual(['KB-001', 'KB-008', 'KB-009']);
+    expect(withExtra).toEqual(['KB-001', 'KB-008', 'KB-009', 'KB-012']);
   });
   it('cada categoría de filtro tiene al menos un proyecto', () => {
     for (const c of CATEGORIES) expect(projects.some((p) => p.categories.includes(c))).toBe(true);

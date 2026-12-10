@@ -51,23 +51,9 @@
   margin-top: 6px;
 }
 
-.hero-greet {
-  position: relative;
-  background: var(--bg);
-  padding: 12px 16px;
-  margin: 8px 0 16px;
-  box-shadow: 0 0 0 4px var(--bg-3);
-}
-
-.hero-greet::before {
-  content: '';
-  position: absolute;
-  left: 28px;
-  top: -12px;
-  width: 8px;
-  height: 8px;
-  background: var(--bg-3);
-  box-shadow: 0 4px 0 0 var(--bg-3);
+.hero-intro {
+  margin: 8px 0 12px;
+  max-width: 62ch;
 }
 
 .hero-meta {
@@ -234,10 +220,6 @@
   }
   .hero-role {
     font-size: 14px;
-  }
-  .hero-greet {
-    font-size: 13px;
-    padding: 8px 12px;
   }
   .hero-meta {
     font-size: 12px;

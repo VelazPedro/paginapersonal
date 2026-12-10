@@ -133,7 +133,19 @@ export const projectsEn: Record<string, ProjectEn> = {
     pitch: 'Processing a large volume of data in C.',
     description: 'University assignment analyzing a large volume of data, written in C.',
     highlights: [],
+  },  'KB-012': {
+    pitch: 'This very portfolio: an interactive pixel art help desk.',
+    description:
+      'An interactive portfolio shaped like a retro help desk. You request a ticket by category and the agent resolves it by showing real projects, tools and experience.',
+    highlights: [
+      'Pixel art sprites generated in code, with automatic outlines and shading.',
+      'Bilingual (English and Spanish), with instant language switching.',
+      'No backend and no external requests, with a Content Security Policy.',
+      'Also builds as a single HTML file that opens without a server.',
+      'Tests and automatic deployment to GitHub Pages with GitHub Actions.',
+    ],
   },
+
 };
 
 export const categoryLabelsEn: Record<Category, string> = {
