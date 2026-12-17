@@ -50,9 +50,12 @@ export interface Solution {
   tasks: { text: string; company: string }[];
 }
 
+const SELF_ID = 'KB-012';
+
 /** Lo que se muestra al resolver: proyectos de la categoría, herramientas con nombre propio y tareas del CV. */
 export function ticketSolution(category: Category, max = 4): Solution {
-  const list = projects.filter((p) => p.categories.includes(category)).slice(0, max);
+  // el propio portafolio (KB-012) no se ofrece como solución: el visitante ya está en él
+  const list = projects.filter((p) => p.id !== SELF_ID && p.categories.includes(category)).slice(0, max);
   // sin aclaraciones entre paréntesis: solo el nombre de la herramienta
   const clean = (t: string): string => t.replace(/\s*\(.*\)\s*$/, '');
   const tools = [...new Set([...CATEGORY_TOOLS[category], ...list.flatMap((p) => lp(p).stack)].map(clean))].slice(0, 12);

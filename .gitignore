@@ -5,3 +5,4 @@ dist-html
 PedroDesk.html
 Claude outputs/
 public/cv*.pdf
+.nexo/

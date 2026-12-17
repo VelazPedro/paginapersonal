@@ -17,6 +17,10 @@
 .filter-chip .chip-face {
   min-height: 40px;
   padding: 6px 12px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .kb-grid {
@@ -71,7 +75,11 @@
 }
 
 .kb-name {
-  font-size: 20px;
+  font-family: var(--font-ui);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .kb-open {
@@ -89,8 +97,26 @@
 }
 
 .kb-pitch {
+  font-family: var(--font-ui);
   color: var(--ink-dim);
-  font-size: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* chips de stack y etiquetas de categoría: Inter, más aire entre letras */
+.kb-card .stack-chip,
+.modal .stack-chip {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.kb-cats .tag {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
 .kb-stack,
@@ -108,8 +134,10 @@
 }
 
 .kb-more {
-  font-family: var(--font-pixel);
-  font-size: 14px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--cyan);
   align-self: flex-end;
 }
@@ -156,11 +184,18 @@
 }
 
 #modal-title {
-  font-size: 28px;
+  font-family: var(--font-ui);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 .modal-desc {
   margin-bottom: 16px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .modal-sub {
@@ -181,6 +216,9 @@
 .modal-hl li {
   position: relative;
   padding-left: 20px;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.5;
 }
 
 .modal-hl li::before {
@@ -210,9 +248,20 @@
     gap: 8px;
   }
   .filter-chip .chip-face {
-    font-size: 14px;
+    font-size: 13px;
+  }
+  .kb-body {
+    padding: 14px;
+  }
+  .kb-name {
+    font-size: 18px;
+  }
+  .kb-pitch,
+  .modal-desc,
+  .modal-hl li {
+    font-size: 14.5px;
   }
   #modal-title {
-    font-size: 22px;
+    font-size: 21px;
   }
 }

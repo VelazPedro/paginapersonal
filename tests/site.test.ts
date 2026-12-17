@@ -5,13 +5,40 @@ import { inventory, jobs } from '../src/data/experience';
 import { buildGmail, buildMailto, buildOutlook } from '../src/ui/escalate';
 
 describe('proyectos', () => {
-  it('hay 12 proyectos, sin nellcstudio', () => {
-    expect(projects).toHaveLength(12);
-    expect(JSON.stringify(projects).toLowerCase()).not.toContain('nellc');
+  // Orden por último push en github.com/VelazPedro (revisado el 17/12/2026), del más reciente al más antiguo.
+  const BY_RECENCY = [
+    'KB-008', // Portafolio 2026-12-14
+    'KB-012', // paginapersonal 2026-12-10
+    'KB-013', // nellcstudio 2026-12-05
+    'KB-001', // hexagonos-de-babel 2026-11-27
+    'KB-006', // BuscadorEnExcel 08-19
+    'KB-004', // Botwhatsapp 08-13
+    'KB-007', // DetectorManos 08-11
+    'KB-003', // ITLeveling 08-09
+    'KB-002', // PC_DOCTOR 08-08
+    'KB-005', // StudyHUD 08-08
+    'KB-009', // CalculadoraMonotributo 08-07
+    'KB-010', // PredictorMundial 08-05
+    'KB-011', // TrabajoPracticoENUT 05-31
+  ];
+  it('hay 13 proyectos, ordenados del más reciente al más antiguo', () => {
+    expect(projects.map((p) => p.id)).toEqual(BY_RECENCY);
   });
-  it('solo KB-001, KB-008, KB-009 y KB-012 tienen demo o descarga', () => {
+  it('los destacados son exactamente los 4 más recientes', () => {
+    expect(projects.filter((p) => p.featured).map((p) => p.id)).toEqual(BY_RECENCY.slice(0, 4));
+  });
+  it('solo KB-008, KB-012, KB-013, KB-001 y KB-009 tienen demo o descarga', () => {
     const withExtra = projects.filter((p) => p.demo || p.download).map((p) => p.id);
-    expect(withExtra).toEqual(['KB-001', 'KB-008', 'KB-009', 'KB-012']);
+    expect(withExtra).toEqual(['KB-008', 'KB-012', 'KB-013', 'KB-001', 'KB-009']);
+  });
+  it('el portafolio en grafo apunta a su demo en GitHub Pages', () => {
+    expect(projects.find((p) => p.id === 'KB-008')?.demo).toBe('https://velazpedro.github.io/Portafolio/');
+  });
+  it('Nellcstudio® enlaza su repo y su demo', () => {
+    const n = projects.find((p) => p.id === 'KB-013');
+    expect(n?.repo).toBe('https://github.com/VelazPedro/nellcstudio');
+    expect(n?.demo).toBe('https://nellcstudio.vercel.app');
+    expect(n?.categories).toContain('web');
   });
   it('cada categoría de filtro tiene al menos un proyecto', () => {
     for (const c of CATEGORIES) expect(projects.some((p) => p.categories.includes(c))).toBe(true);
@@ -99,6 +126,9 @@ describe('ticket por categoría', () => {
     expect(s.projects.every((p) => p.categories.includes(c))).toBe(true);
     expect(new Set(s.tools).size).toBe(s.tools.length);
   });
+  it('el ticket "web" no ofrece este mismo portafolio y mantiene variedad', () => {
+    expect(ticketSolution('web').projects.map((p) => p.id)).toEqual(['KB-008', 'KB-013', 'KB-007', 'KB-005']);
+  });
   it('las herramientas por categoría existen en el inventario (nombres propios reales)', () => {
     const inv = inventory.flatMap((g) => g.items);
     for (const tools of Object.values(CATEGORY_TOOLS)) for (const t of tools) expect(inv).toContain(t);
@@ -164,12 +194,12 @@ describe('versión en inglés', () => {
   it('t() reemplaza marcadores y cambia con el idioma', () => {
     _setLangForTests('en');
     expect(t('kbVisible', { n: 3 })).toBe('3 articles shown.');
-    expect(lp(projects[5]!).name).toBe('File Finder');
+    expect(lp(projects.find((p) => p.id === 'KB-006')!).name).toBe('File Finder');
     expect(lInv('Español (nativo)')).toBe('Spanish (native)');
     expect(lInv('ServiceNow')).toBe('ServiceNow');
     _setLangForTests('es');
     expect(t('kbVisible', { n: 3 })).toBe('3 artículos visibles.');
-    expect(lp(projects[5]!).name).toBe('Buscador de Archivos');
+    expect(lp(projects.find((p) => p.id === 'KB-006')!).name).toBe('Buscador de Archivos');
     _setLangForTests('en');
   });
   it('las herramientas del ticket no tienen paréntesis en inglés', () => {

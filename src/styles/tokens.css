@@ -24,6 +24,8 @@
   --line: #5b5480;
   --font-pixel: 'Pixelify Sans', 'Courier New', monospace;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Courier New', monospace;
+  /* texto de lectura (lista de proyectos, modal): sans humanista legible */
+  --font-ui: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --topbar-h: 56px;
   --maxw: 1200px;
 }

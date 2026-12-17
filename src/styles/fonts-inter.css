@@ -1,0 +1,28 @@
+/*
+ * Inter (texto de lectura: lista de proyectos y modal). Auto-hospedada desde @fontsource/inter,
+ * subconjunto latin (cubre á é í ó ú ñ ü ¿ ¡ — …). Solo woff2: todos los navegadores actuales lo
+ * soportan y así la versión de un solo archivo (build:html) no embebe además el .woff de respaldo.
+ */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('@fontsource/inter/files/inter-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('@fontsource/inter/files/inter-latin-600-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('@fontsource/inter/files/inter-latin-700-normal.woff2') format('woff2');
+}

@@ -2,6 +2,7 @@ import '@fontsource/pixelify-sans/latin-400.css';
 import '@fontsource/pixelify-sans/latin-700.css';
 import '@fontsource/jetbrains-mono/latin-400.css';
 import '@fontsource/jetbrains-mono/latin-700.css';
+import './styles/fonts-inter.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/pixel.css';

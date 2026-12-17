@@ -2,6 +2,7 @@
 
 Landing de portafolio de Pedro Ezequiel Velaz: una mesa de ayuda retro en pixel art.
 Vite + TypeScript (strict) en vanilla, sin backend y sin requests externos en runtime.
+Fuentes auto-hospedadas con @fontsource: Pixelify Sans (títulos), JetBrains Mono (texto) e Inter (lista de proyectos y modal).
 
 ## Requisitos
 

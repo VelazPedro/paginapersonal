@@ -141,22 +141,28 @@
 }
 
 .sol-name {
-  font-family: var(--font-pixel);
-  font-size: 18px;
-  line-height: 1.2;
+  font-family: var(--font-ui);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
 }
 
 .sol-pitch {
-  font-size: 13px;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.45;
   color: var(--ink-dim);
 }
 
 .sol-open {
   grid-column: 2;
   justify-self: end;
-  font-family: var(--font-pixel);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--cyan);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 /* corredor del modo incidente */
