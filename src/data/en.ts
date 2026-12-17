@@ -146,17 +146,6 @@ export const projectsEn: Record<string, ProjectEn> = {
       'Tests and automatic deployment to GitHub Pages with GitHub Actions.',
     ],
   },
-  'KB-013': {
-    pitch: 'Portfolio website for Nellcstudio®, an independent creative studio based in Buenos Aires.',
-    description:
-      'Portfolio website for Nellcstudio®, an independent creative studio in Buenos Aires led by Antonella Costa. It is static, built with HTML, CSS and vanilla JavaScript, with no dependencies and no build step.',
-    highlights: [
-      'Hero with a terminal-style prompt: help, explore, cd, open, whoami, clear and replay commands.',
-      'Welcome intro shown once per session.',
-      'All projects are managed from a single data file, with a layout per type: transmedia game, newsgame, mobile or desktop app demo and web case study.',
-      'Audiovisual section with a modular grid and category filters that turn on by themselves.',
-    ],
-  },
 };
 
 export const categoryLabelsEn: Record<Category, string> = {

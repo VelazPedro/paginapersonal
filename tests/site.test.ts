@@ -9,7 +9,6 @@ describe('proyectos', () => {
   const BY_RECENCY = [
     'KB-008', // Portafolio 2026-12-14
     'KB-012', // paginapersonal 2026-12-10
-    'KB-013', // nellcstudio 2026-12-05
     'KB-001', // hexagonos-de-babel 2026-11-27
     'KB-006', // BuscadorEnExcel 08-19
     'KB-004', // Botwhatsapp 08-13
@@ -21,24 +20,21 @@ describe('proyectos', () => {
     'KB-010', // PredictorMundial 08-05
     'KB-011', // TrabajoPracticoENUT 05-31
   ];
-  it('hay 13 proyectos, ordenados del más reciente al más antiguo', () => {
+  it('hay 12 proyectos, ordenados del más reciente al más antiguo', () => {
     expect(projects.map((p) => p.id)).toEqual(BY_RECENCY);
   });
   it('los destacados son exactamente los 4 más recientes', () => {
     expect(projects.filter((p) => p.featured).map((p) => p.id)).toEqual(BY_RECENCY.slice(0, 4));
   });
-  it('solo KB-008, KB-012, KB-013, KB-001 y KB-009 tienen demo o descarga', () => {
+  it('solo KB-008, KB-012, KB-001 y KB-009 tienen demo o descarga', () => {
     const withExtra = projects.filter((p) => p.demo || p.download).map((p) => p.id);
-    expect(withExtra).toEqual(['KB-008', 'KB-012', 'KB-013', 'KB-001', 'KB-009']);
+    expect(withExtra).toEqual(['KB-008', 'KB-012', 'KB-001', 'KB-009']);
   });
   it('el portafolio en grafo apunta a su demo en GitHub Pages', () => {
     expect(projects.find((p) => p.id === 'KB-008')?.demo).toBe('https://velazpedro.github.io/Portafolio/');
   });
-  it('Nellcstudio® enlaza su repo y su demo', () => {
-    const n = projects.find((p) => p.id === 'KB-013');
-    expect(n?.repo).toBe('https://github.com/VelazPedro/nellcstudio');
-    expect(n?.demo).toBe('https://nellcstudio.vercel.app');
-    expect(n?.categories).toContain('web');
+  it('no incluye repos que no son de Pedro (nellcstudio)', () => {
+    expect(projects.some((p) => /nellcstudio/i.test(p.repo))).toBe(false);
   });
   it('cada categoría de filtro tiene al menos un proyecto', () => {
     for (const c of CATEGORIES) expect(projects.some((p) => p.categories.includes(c))).toBe(true);
@@ -127,7 +123,7 @@ describe('ticket por categoría', () => {
     expect(new Set(s.tools).size).toBe(s.tools.length);
   });
   it('el ticket "web" no ofrece este mismo portafolio y mantiene variedad', () => {
-    expect(ticketSolution('web').projects.map((p) => p.id)).toEqual(['KB-008', 'KB-013', 'KB-007', 'KB-005']);
+    expect(ticketSolution('web').projects.map((p) => p.id)).toEqual(['KB-008', 'KB-007', 'KB-005', 'KB-009']);
   });
   it('las herramientas por categoría existen en el inventario (nombres propios reales)', () => {
     const inv = inventory.flatMap((g) => g.items);

@@ -78,25 +78,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'KB-013',
-    name: 'Nellcstudio®',
-    repo: 'https://github.com/VelazPedro/nellcstudio',
-    demo: 'https://nellcstudio.vercel.app',
-    stack: ['HTML', 'CSS', 'JavaScript (vanilla)'],
-    categories: ['web'],
-    keywords: ['web', 'portfolio', 'estudio', 'terminal', 'audiovisual', 'diseño', 'interactivo', 'html'],
-    pitch: 'Sitio web portfolio para Nellcstudio®, un estudio creativo independiente de Buenos Aires.',
-    description:
-      'Sitio web portfolio para Nellcstudio®, estudio creativo independiente de Buenos Aires dirigido por Antonella Costa. Es estático, en HTML, CSS y JavaScript vanilla, sin dependencias ni build.',
-    highlights: [
-      'Hero con un prompt tipo terminal: comandos help, explore, cd, open, whoami, clear y replay.',
-      'Intro de bienvenida que se muestra una vez por sesión.',
-      'Todos los proyectos se administran desde un único archivo de datos, con un layout por tipo: juego transmedia, newsgame, demo de app móvil o de escritorio y caso web.',
-      'Sección audiovisual con grilla modular y filtros por categoría que se activan solos.',
-    ],
-    featured: true,
-  },
-  {
     id: 'KB-001',
     name: 'Hexágonos de Babel',
     repo: 'https://github.com/VelazPedro/hexagonos-de-babel',
@@ -134,7 +115,7 @@ export const projects: Project[] = [
       'Atajos de teclado (Ctrl+F, flechas, Enter, Esc).',
       'Se compila a un .exe portable.',
     ],
-    featured: false,
+    featured: true,
   },
   {
     id: 'KB-004',
